@@ -1,0 +1,135 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "3c23876a9c7fb9b6d428",
+  "position": {
+    "x": 960,
+    "y": 732.43027888446215,
+    "z": 7,
+    "height": 348.04780876494021,
+    "width": 960,
+    "tabOrder": 7
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "D_Data"
+                    }
+                  },
+                  "Property": "TydzienOd"
+                }
+              },
+              "queryRef": "D_Data.TydzienOd",
+              "nativeQueryRef": "TydzienOd",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Miary"
+                    }
+                  },
+                  "Property": "Pusta rano %"
+                }
+              },
+              "queryRef": "_Miary.Pusta rano %",
+              "nativeQueryRef": "Pusta rano %"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "D_Data"
+                  }
+                },
+                "Property": "TydzienOd"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Jak często stacja jest pusta rano, tydzień po tygodniu'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "e3380a6a279b06ef571c",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "D_Data"
+              }
+            },
+            "Property": "TydzienOd"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "ed189dba41059389f8fc",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Miary"
+              }
+            },
+            "Property": "Pusta rano %"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

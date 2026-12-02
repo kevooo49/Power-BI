@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "beab0929cef5f9581c9e",
+  "position": {
+    "x": 19.123505976095611,
+    "y": 76.494023904382459,
+    "z": 1,
+    "height": 210.35856573705178,
+    "width": 395.85657370517924,
+    "tabOrder": 1
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Miary"
+                    }
+                  },
+                  "Property": "Nazwa stacji"
+                }
+              },
+              "queryRef": "_Miary.Nazwa stacji",
+              "nativeQueryRef": "Nazwa stacji"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

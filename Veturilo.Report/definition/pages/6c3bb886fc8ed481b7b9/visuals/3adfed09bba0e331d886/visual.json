@@ -1,0 +1,163 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "3adfed09bba0e331d886",
+  "position": {
+    "x": 954.26294820717123,
+    "y": 0,
+    "z": 8,
+    "height": 359.52191235059757,
+    "width": 965.73705179282865,
+    "tabOrder": 8
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "D_Godzina"
+                    }
+                  },
+                  "Property": "Godzina"
+                }
+              },
+              "queryRef": "D_Godzina.Godzina",
+              "nativeQueryRef": "Godzina",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Miary"
+                    }
+                  },
+                  "Property": "Odjazdy na dzień"
+                }
+              },
+              "queryRef": "_Miary.Odjazdy na dzień",
+              "nativeQueryRef": "Odjazdy na dzień"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Miary"
+                    }
+                  },
+                  "Property": "Zwroty na dzień"
+                }
+              },
+              "queryRef": "_Miary.Zwroty na dzień",
+              "nativeQueryRef": "Zwroty na dzień"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Miary"
+                  }
+                },
+                "Property": "Odjazdy na dzień"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Odjazdy i zwroty wg godziny (średnio na dzień roboczy)'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "e58e09592bb2b078cf39",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "D_Godzina"
+              }
+            },
+            "Property": "Godzina"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "1740cd130c3205d5b68a",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Miary"
+              }
+            },
+            "Property": "Odjazdy na dzień"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "0b69eaabc769a88040d8",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Miary"
+              }
+            },
+            "Property": "Zwroty na dzień"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

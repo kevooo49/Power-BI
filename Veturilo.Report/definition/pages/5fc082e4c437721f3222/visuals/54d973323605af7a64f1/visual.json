@@ -129,6 +129,34 @@
           ]
         },
         "howCreated": "User"
+      },
+      {
+        "name": "21c9dd05768b2fbb0c0e",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "D_Stacja"
+              }
+            },
+            "Property": "name"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "c040587d50b68f5fcd99",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Miary"
+              }
+            },
+            "Property": "Pusta rano %"
+          }
+        },
+        "type": "Advanced"
       }
     ]
   }

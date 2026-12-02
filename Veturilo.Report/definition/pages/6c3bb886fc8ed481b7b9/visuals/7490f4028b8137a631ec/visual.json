@@ -1,0 +1,163 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "7490f4028b8137a631ec",
+  "position": {
+    "x": 954.26294820717123,
+    "y": 355.69721115537845,
+    "z": 6,
+    "height": 376.73306772908364,
+    "width": 965.73705179282865,
+    "tabOrder": 6
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "D_Godzina"
+                    }
+                  },
+                  "Property": "Godzina"
+                }
+              },
+              "queryRef": "D_Godzina.Godzina",
+              "nativeQueryRef": "Godzina",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Miary"
+                    }
+                  },
+                  "Property": "Śr. stan rowerów"
+                }
+              },
+              "queryRef": "_Miary.Śr. stan rowerów",
+              "nativeQueryRef": "Śr. stan rowerów"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Miary"
+                    }
+                  },
+                  "Property": "Śr. stan sieć"
+                }
+              },
+              "queryRef": "_Miary.Śr. stan sieć",
+              "nativeQueryRef": "Śr. stan sieć"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Miary"
+                  }
+                },
+                "Property": "Śr. stan rowerów"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Stan rowerów na stacji vs średnia sieci'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "8676babc9506f8a5807c",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "D_Godzina"
+              }
+            },
+            "Property": "Godzina"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "53014a99d86eea2e0f15",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Miary"
+              }
+            },
+            "Property": "Śr. stan rowerów"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "98c4d59dcf204167faf3",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Miary"
+              }
+            },
+            "Property": "Śr. stan sieć"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

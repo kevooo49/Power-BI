@@ -5871,6 +5871,16 @@ cultureInfo pl-PL
 			            },
 			            "Weight": 0.739
 			          }
+			        },
+			        {
+			          "KPI8 Przepełnienie": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
 			        }
 			      ]
 			    },

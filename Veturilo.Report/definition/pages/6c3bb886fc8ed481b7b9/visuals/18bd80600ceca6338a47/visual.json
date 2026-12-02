@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "18bd80600ceca6338a47",
+  "position": {
+    "x": 19.123505976095611,
+    "y": 288.76494023904382,
+    "z": 2,
+    "height": 183.58565737051791,
+    "width": 395.85657370517924,
+    "tabOrder": 2
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Miary"
+                    }
+                  },
+                  "Property": "Pozycja w rankingu"
+                }
+              },
+              "queryRef": "_Miary.Pozycja w rankingu",
+              "nativeQueryRef": "Pozycja w rankingu"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
