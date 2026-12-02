@@ -1,0 +1,121 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "3424d9c9f3574b7786ce",
+  "position": {
+    "x": 0,
+    "y": 491.47410358565736,
+    "z": 4006,
+    "height": 590.91633466135454,
+    "width": 640.63745019920316,
+    "tabOrder": 4006
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "D_Lokalizacja"
+                    }
+                  },
+                  "Property": "name"
+                }
+              },
+              "queryRef": "D_Lokalizacja.name",
+              "nativeQueryRef": "Liczba elementów name",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Miary"
+                    }
+                  },
+                  "Property": "Efekt imprezy 0-2 h"
+                }
+              },
+              "queryRef": "_Miary.Efekt imprezy 0-2 h",
+              "nativeQueryRef": "Efekt imprezy 0-2 h"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Miary"
+                  }
+                },
+                "Property": "Efekt imprezy 0-2 h"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "da7fb3395d77ab1c580e",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "D_Lokalizacja"
+              }
+            },
+            "Property": "name"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "36e72d702174ce0a0b9e",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Miary"
+              }
+            },
+            "Property": "Efekt imprezy 0-2 h"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "43713c476bb2e6e3766b",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Miary"
+              }
+            },
+            "Property": "Liczba imprez"
+          }
+        },
+        "type": "Advanced",
+        "howCreated": "User"
+      }
+    ]
+  }
+}

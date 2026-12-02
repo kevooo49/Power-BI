@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "700c27d55a56074ef4c6",
+  "position": {
+    "x": 0,
+    "y": 315.53784860557766,
+    "z": 4003,
+    "height": 175.93625498007967,
+    "width": 411.15537848605578,
+    "tabOrder": 4003
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Miary"
+                    }
+                  },
+                  "Property": "Imprezy wieczór/weekend %"
+                }
+              },
+              "queryRef": "_Miary.Imprezy wieczór/weekend %",
+              "nativeQueryRef": "Imprezy wieczór/weekend %"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

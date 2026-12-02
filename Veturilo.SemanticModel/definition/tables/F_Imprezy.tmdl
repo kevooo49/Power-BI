@@ -124,7 +124,8 @@ table F_Imprezy
 		annotation UnderlyingDateTimeDataType = Time
 
 	column StartHourNum
-		dataType: string
+		dataType: int64
+		formatString: 0
 		lineageTag: 4652b3fc-2367-483d-b641-762bc13d52b2
 		summarizeBy: none
 		sourceColumn: StartHourNum
@@ -141,9 +142,10 @@ table F_Imprezy
 				    #"Zmieniono nazwy kolumn" = Table.RenameColumns(#"Wstawiono godzinę",{{"Godzina", "StartHour"}}),
 				    #"Wstawiono godzinę1" = Table.AddColumn(#"Zmieniono nazwy kolumn", "Godzina", each DateTime.Time([end]), type time),
 				    #"Zmieniono nazwy kolumn1" = Table.RenameColumns(#"Wstawiono godzinę1",{{"Godzina", "EndHour"}}),
-				    #"Dodano kolumnę niestandardową" = Table.AddColumn(#"Zmieniono nazwy kolumn1", "StartHourNum", each Time.Hour([start]))
+				    #"Dodano kolumnę niestandardową" = Table.AddColumn(#"Zmieniono nazwy kolumn1", "StartHourNum", each Time.Hour([start])),
+				    #"Zmieniono typ" = Table.TransformColumnTypes(#"Dodano kolumnę niestandardową",{{"StartHourNum", Int64.Type}})
 				in
-				    #"Dodano kolumnę niestandardową"
+				    #"Zmieniono typ"
 
 	annotation PBI_NavigationStepName = Nawigacja
 

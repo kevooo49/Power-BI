@@ -1,16 +1,16 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
-  "name": "ca738c90990e1cd2e64a",
+  "name": "af809d470c68b2e2f6d7",
   "position": {
-    "x": 10,
+    "x": 824.223107569721,
     "y": 0,
-    "z": 4000,
-    "height": 540,
-    "width": 580,
-    "tabOrder": 4000
+    "z": 4005,
+    "height": 491.47410358565736,
+    "width": 1095.7768924302788,
+    "tabOrder": 4005
   },
   "visual": {
-    "visualType": "clusteredBarChart",
+    "visualType": "lineChart",
     "query": {
       "queryState": {
         "Category": {
@@ -83,6 +83,34 @@
         ],
         "isDefaultSort": true
       }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Po końcu imprezy stacje tracą 2–3 rowery'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
     },
     "drillFilterOtherVisuals": true
   }

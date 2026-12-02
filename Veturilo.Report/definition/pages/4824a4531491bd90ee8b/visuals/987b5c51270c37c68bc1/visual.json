@@ -1,34 +1,33 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
-  "name": "319f36f957ac77631643",
+  "name": "987b5c51270c37c68bc1",
   "position": {
-    "x": 10,
-    "y": 870,
-    "z": 5000,
-    "height": 210,
-    "width": 280,
-    "tabOrder": 5000
+    "x": 0,
+    "y": 156.81274900398407,
+    "z": 4001,
+    "height": 158.72509960159363,
+    "width": 411.15537848605578,
+    "tabOrder": 4001
   },
   "visual": {
-    "visualType": "slicer",
+    "visualType": "cardVisual",
     "query": {
       "queryState": {
-        "Values": {
+        "Data": {
           "projections": [
             {
               "field": {
-                "Column": {
+                "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Budżet rowerów"
+                      "Entity": "_Miary"
                     }
                   },
-                  "Property": "Budżet rowerów"
+                  "Property": "Efekt imprezy 0-2 h"
                 }
               },
-              "queryRef": "Budżet rowerów.Budżet rowerów",
-              "nativeQueryRef": "Budżet rowerów",
-              "active": true
+              "queryRef": "_Miary.Efekt imprezy 0-2 h",
+              "nativeQueryRef": "Efekt imprezy 0-2 h"
             }
           ]
         }

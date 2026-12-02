@@ -4,5 +4,12 @@
   "displayName": "Imprezy Masowe",
   "displayOption": "FitToPage",
   "height": 1080,
-  "width": 1920
+  "width": 1920,
+  "visualInteractions": [
+    {
+      "source": "37ef26710c4edaac4e8c",
+      "target": "765f6ec2146ff7c35f6b",
+      "type": "NoFilter"
+    }
+  ]
 }

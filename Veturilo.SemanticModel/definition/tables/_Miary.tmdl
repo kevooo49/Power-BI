@@ -432,7 +432,7 @@ table _Miary
 			    ),
 			    [Liczba imprez]
 			)
-		formatString: 0
+		formatString: 0%;-0%;0%
 		lineageTag: 8c2b6174-5846-49a9-9b9a-301a793dbd99
 
 	measure 'Imprezy rano w dni rob.' =

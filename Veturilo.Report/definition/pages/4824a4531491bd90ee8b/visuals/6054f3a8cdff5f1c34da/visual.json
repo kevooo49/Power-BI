@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "6054f3a8cdff5f1c34da",
+  "position": {
+    "x": 411.15537848605578,
+    "y": 156.81274900398407,
+    "z": 4002,
+    "height": 158.72509960159363,
+    "width": 414.9800796812749,
+    "tabOrder": 4002
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Miary"
+                    }
+                  },
+                  "Property": "Liczba imprez"
+                }
+              },
+              "queryRef": "_Miary.Liczba imprez",
+              "nativeQueryRef": "Liczba imprez"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

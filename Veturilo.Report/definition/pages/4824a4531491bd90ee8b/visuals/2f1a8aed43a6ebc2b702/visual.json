@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "2f1a8aed43a6ebc2b702",
+  "position": {
+    "x": 411.15537848605578,
+    "y": 315.53784860557766,
+    "z": 4004,
+    "height": 175.93625498007967,
+    "width": 414.9800796812749,
+    "tabOrder": 4004
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Miary"
+                    }
+                  },
+                  "Property": "Imprezy rano w dni rob."
+                }
+              },
+              "queryRef": "_Miary.Imprezy rano w dni rob.",
+              "nativeQueryRef": "Imprezy rano w dni rob."
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -3030,6 +3030,16 @@ cultureInfo pl-PL
 			            },
 			            "Weight": 0.491
 			          }
+			        },
+			        {
+			          "Liczba uczestników": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
 			        }
 			      ]
 			    },
@@ -6111,7 +6121,7 @@ cultureInfo pl-PL
 			          }
 			        },
 			        {
-			          "Sieć": {
+			          "Top 20 stacji": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -6121,7 +6131,7 @@ cultureInfo pl-PL
 			          }
 			        },
 			        {
-			          "Top 20 stacji": {
+			          "Sieć": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
