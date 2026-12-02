@@ -257,16 +257,14 @@ table _Miary
 			    F_SymBudzet[budget],
 			    [Budżet]
 			)
+		formatString: 0.00%;-0.00%;0.00%
 		lineageTag: 063ed2b2-c5a5-428d-8b95-e53f3c92b637
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'KPI1 po planie %' =
 			
 			[KPI1 baza maj-wrz] * ( 1 - [Redukcja sym. %] )
+		formatString: 0.00%;-0.00%;0.00%
 		lineageTag: f304a9c3-e719-49be-a90a-7327e3ff2dad
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'Min. budżet dla -30%' =
 			
@@ -338,9 +336,8 @@ table _Miary
 			            F_SymCel[target] = t
 			        )
 			    )
+		formatString: 0.00%;-0.00%;0.00%
 		lineageTag: 551a714a-71b6-4944-9788-adc535d9737c
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'Godziny pustej bez planu' =
 			

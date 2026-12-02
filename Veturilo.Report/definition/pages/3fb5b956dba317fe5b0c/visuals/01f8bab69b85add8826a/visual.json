@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "01f8bab69b85add8826a",
+  "position": {
+    "x": 237.13147410358565,
+    "y": 917.92828685258962,
+    "z": 1,
+    "height": 131.95219123505976,
+    "width": 109.00398406374501,
+    "tabOrder": 1
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Miary"
+                    }
+                  },
+                  "Property": "Budżet"
+                }
+              },
+              "queryRef": "_Miary.Budżet",
+              "nativeQueryRef": "Budżet"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

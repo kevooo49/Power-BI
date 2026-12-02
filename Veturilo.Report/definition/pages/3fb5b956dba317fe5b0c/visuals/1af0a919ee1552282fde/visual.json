@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "1af0a919ee1552282fde",
+  "position": {
+    "x": 0,
+    "y": 917.92828685258962,
+    "z": 4,
+    "height": 131.95219123505976,
+    "width": 240.95617529880477,
+    "tabOrder": 4
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Miary"
+                    }
+                  },
+                  "Property": "Min. budżet dla -30%"
+                }
+              },
+              "queryRef": "_Miary.Min. budżet dla -30%",
+              "nativeQueryRef": "Min. budżet dla -30%"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

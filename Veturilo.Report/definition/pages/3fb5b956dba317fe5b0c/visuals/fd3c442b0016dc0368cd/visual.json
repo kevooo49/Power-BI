@@ -1,0 +1,203 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "fd3c442b0016dc0368cd",
+  "position": {
+    "x": 370.99601593625493,
+    "y": 596.65338645418319,
+    "z": 5,
+    "height": 483.82470119521912,
+    "width": 1275.5378486055777,
+    "tabOrder": 5
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "D_Stacja"
+                    }
+                  },
+                  "Property": "name"
+                }
+              },
+              "queryRef": "D_Stacja.name",
+              "nativeQueryRef": "name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "D_Stacja"
+                    }
+                  },
+                  "Property": "number"
+                }
+              },
+              "queryRef": "Sum(D_Stacja.number)",
+              "nativeQueryRef": "number"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Miary"
+                    }
+                  },
+                  "Property": "Stan o 5:00 (sym.)"
+                }
+              },
+              "queryRef": "_Miary.Stan o 5:00 (sym.)",
+              "nativeQueryRef": "Stan o 5:00 (sym.)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Miary"
+                    }
+                  },
+                  "Property": "Stan docelowy T"
+                }
+              },
+              "queryRef": "_Miary.Stan docelowy T",
+              "nativeQueryRef": "Stan docelowy T"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Miary"
+                    }
+                  },
+                  "Property": "Dowóz na noc"
+                }
+              },
+              "queryRef": "_Miary.Dowóz na noc",
+              "nativeQueryRef": "Dowóz na noc"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Miary"
+                    }
+                  },
+                  "Property": "Noce z dowozem %"
+                }
+              },
+              "queryRef": "_Miary.Noce z dowozem %",
+              "nativeQueryRef": "Noce z dowozem %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Miary"
+                    }
+                  },
+                  "Property": "Godziny pustej bez planu"
+                }
+              },
+              "queryRef": "_Miary.Godziny pustej bez planu",
+              "nativeQueryRef": "Godziny pustej bez planu"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Miary"
+                    }
+                  },
+                  "Property": "Godziny pustej po planie"
+                }
+              },
+              "queryRef": "_Miary.Godziny pustej po planie",
+              "nativeQueryRef": "Godziny pustej po planie"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Miary"
+                  }
+                },
+                "Property": "Dowóz na noc"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Plan na noc'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

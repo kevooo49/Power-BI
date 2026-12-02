@@ -1,0 +1,93 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "f95b0c17e77bdc6cddf1",
+  "position": {
+    "x": 642.54980079681275,
+    "y": 0,
+    "z": 7,
+    "height": 346.13545816733068,
+    "width": 1277.4501992031871,
+    "tabOrder": 7
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "F_SymProfil"
+                    }
+                  },
+                  "Property": "czas"
+                }
+              },
+              "queryRef": "F_SymProfil.czas",
+              "nativeQueryRef": "czas",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Miary"
+                    }
+                  },
+                  "Property": "Stan faktyczny 5-10"
+                }
+              },
+              "queryRef": "_Miary.Stan faktyczny 5-10",
+              "nativeQueryRef": "Stan faktyczny 5-10"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Miary"
+                    }
+                  },
+                  "Property": "Stan po planie 5-10"
+                }
+              },
+              "queryRef": "_Miary.Stan po planie 5-10",
+              "nativeQueryRef": "Stan po planie 5-10"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "categoryAxis": [
+        {
+          "properties": {
+            "preferredCategoryWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "20D"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
