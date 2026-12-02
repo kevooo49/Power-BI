@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "804becd0659e4c4c984a",
+  "position": {
+    "x": 0,
+    "y": 318,
+    "z": 3,
+    "height": 198,
+    "width": 352,
+    "tabOrder": 3
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Miary"
+                    }
+                  },
+                  "Property": "KPI4 Saldo poranne"
+                }
+              },
+              "queryRef": "_Miary.KPI4 Saldo poranne",
+              "nativeQueryRef": "KPI4 Saldo poranne"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

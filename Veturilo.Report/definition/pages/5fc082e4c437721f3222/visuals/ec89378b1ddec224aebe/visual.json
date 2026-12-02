@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "ec89378b1ddec224aebe",
+  "position": {
+    "x": 492,
+    "y": 364,
+    "z": 10000,
+    "height": 150,
+    "width": 236,
+    "tabOrder": 10000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Miary"
+                    }
+                  },
+                  "Property": "KPI1 paź-lis %"
+                }
+              },
+              "queryRef": "_Miary.KPI1 paź-lis %",
+              "nativeQueryRef": "KPI1 paź-lis %"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,73 @@
+table F_SymProfil
+	lineageTag: e2aca1d8-2c32-4577-b7b1-c66d291ae428
+
+	column uid
+		dataType: int64
+		formatString: 0
+		lineageTag: 82207594-5457-4480-be12-bc47d55340cc
+		summarizeBy: none
+		sourceColumn: uid
+
+		annotation SummarizationSetBy = Automatic
+
+	column target
+		dataType: int64
+		formatString: 0
+		lineageTag: a2054874-5f7b-4ed4-b961-5bd5ddc73b43
+		summarizeBy: sum
+		sourceColumn: target
+
+		annotation SummarizationSetBy = Automatic
+
+	column slot
+		dataType: int64
+		formatString: 0
+		lineageTag: 63df21cd-a262-46ba-8663-fac21b9da644
+		summarizeBy: sum
+		sourceColumn: slot
+
+		annotation SummarizationSetBy = Automatic
+
+	column czas
+		dataType: string
+		lineageTag: f9750cdd-24dc-4195-9f01-e61ba1d98cd8
+		summarizeBy: none
+		sourceColumn: czas
+		sortByColumn: slot
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column stock_sim
+		dataType: double
+		lineageTag: f3d740f0-6639-45c7-a3aa-f087ff3f584b
+		summarizeBy: sum
+		sourceColumn: stock_sim
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column stock_act
+		dataType: double
+		lineageTag: a4434602-4035-4b4c-abb9-9ea89a9c0a61
+		summarizeBy: sum
+		sourceColumn: stock_act
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition F_SymProfil = m
+		mode: import
+		source =
+				let
+				    Źródło = Parquet.Document(File.Contents(SciezkaDane & "F_SymProfil.parquet"), [Compression=null, MaxDepth=null])
+				in
+				    Źródło
+
+	annotation PBI_NavigationStepName = Nawigacja
+
+	annotation PBI_ResultType = Table
+

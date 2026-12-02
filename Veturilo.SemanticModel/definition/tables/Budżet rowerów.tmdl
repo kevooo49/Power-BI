@@ -1,0 +1,26 @@
+table 'Budżet rowerów'
+	lineageTag: 0ca1bf22-fd4e-40e7-8db7-926837a52b8a
+
+	measure 'Budżet rowerów — wartość' = SELECTEDVALUE('Budżet rowerów'[Budżet rowerów], 25)
+		formatString: 0
+		lineageTag: a61a8dbc-958e-497e-b75b-3536e9351f10
+
+	column 'Budżet rowerów'
+		formatString: 0
+		lineageTag: 1a9b7e29-9198-4c03-b122-a9cefb704548
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition 'Budżet rowerów' = calculated
+		mode: import
+		source = GENERATESERIES(0, 150, 1)
+
+	annotation PBI_Id = eaa5b60f18df47558d3535350105cdc7
+

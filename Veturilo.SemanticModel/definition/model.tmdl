@@ -9,7 +9,7 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 0
 
-annotation PBI_QueryOrder = ["SciezkaDane","D_Stacja","D_Komorka","D_Lokalizacja","F_StanStacji","F_Pogoda","F_Imprezy","B_LokalizacjaStacja","F_ImprezaEfekt","F_Symulacja","F_Budzet","F_Alokacja","F_Przejazdy"]
+annotation PBI_QueryOrder = ["SciezkaDane","D_Stacja","D_Komorka","D_Lokalizacja","F_StanStacji","F_Pogoda","F_Imprezy","B_LokalizacjaStacja","F_ImprezaEfekt","F_Przejazdy","F_SymCel","F_SymBudzet","F_SymAlokacja","F_SymProfil"]
 
 annotation PBI_ProTooling = ["DevMode"]
 
@@ -21,14 +21,16 @@ ref table F_Pogoda
 ref table F_Imprezy
 ref table B_LokalizacjaStacja
 ref table F_ImprezaEfekt
-ref table F_Symulacja
-ref table F_Budzet
-ref table F_Alokacja
 ref table F_Przejazdy
 ref table D_Data
 ref table D_Godzina
 ref table _Miary
 ref table 'Dystans max'
+ref table F_SymCel
+ref table F_SymBudzet
+ref table F_SymAlokacja
+ref table F_SymProfil
+ref table 'Budżet rowerów'
 
 ref cultureInfo pl-PL
 

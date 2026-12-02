@@ -53,7 +53,9 @@ table _Miary
 		formatString: 0.00%;-0.00%;0.00%
 		lineageTag: d593b145-17e2-4c5a-8a2a-6b5c22aaa594
 
-	measure 'Cel KPI1' = 0.7 * CALCULATE ( [KPI1 Pusta rano top20 %], REMOVEFILTERS ( D_Data ) )
+	measure 'Cel KPI1' =
+			
+			0.7 * [KPI1 baza maj-wrz]
 		formatString: 0.00%;-0.00%;0.00%
 		lineageTag: 74e74d80-0f0f-41dc-a535-5db993b945ba
 
@@ -116,6 +118,399 @@ table _Miary
 			    )
 			)
 		lineageTag: 01ab95f2-6b87-4336-93a9-6def21e95357
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Pusta rano %' =
+			
+			CALCULATE (
+			    [Czas pustej %],
+			    D_Data[CzyRoboczy] = TRUE (),
+			    D_Godzina[Okno] = "Rano 6–10"
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 91aa9d6d-c98e-4605-8bff-c3f5f230ba67
+
+	measure 'Godziny pustej rano' =
+			
+			CALCULATE (
+			    [Godziny pustej],
+			    D_Data[CzyRoboczy] = TRUE (),
+			    D_Godzina[Okno] = "Rano 6–10"
+			)
+		lineageTag: db3c0ea8-5ae7-4b38-8912-f640dc5b9325
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'KPI1 baza maj-wrz' =
+			
+			CALCULATE (
+			    [KPI1 Pusta rano top20 %],
+			    REMOVEFILTERS ( D_Data ),
+			    REMOVEFILTERS ( D_Stacja ),
+			    D_Data[Sezon] = "Maj–wrz"
+			)
+		lineageTag: 90976358-38ca-4407-95a0-95fcebae6855
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Miara
+		lineageTag: 4982952b-ebd8-4ded-adc5-242c9df4c679
+
+		annotation 43dbc3e8-3a1c-4b6f-9923-b49ff7d6691c = True
+
+	measure 'KPI1 paź-lis %' =
+			
+			CALCULATE (
+			    [KPI1 Pusta rano top20 %],
+			    D_Data[Sezon] = "Paź–lis"
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 97d8fb2f-6339-41ff-8082-c3ba631b1675
+
+	measure 'Status celu' =
+			
+			VAR s = SELECTEDVALUE ( D_Data[Sezon] )
+			RETURN
+			    IF (
+			        s = "Paź–lis",
+			        "Poza sezonem – cel liczony dla maj–wrz",
+			        "Do celu: "
+			            & FORMAT (
+			                ( [KPI1 Pusta rano top20 %] - [Cel KPI1] ) * 100,
+			                "+0.0;-0.0"
+			            )
+			            & " p.p."
+			    )
+		lineageTag: 534131dc-24e7-4143-8d2e-6dc7d644f602
+
+	measure 'Zakres opis' =
+			
+			"Dni robocze, 6:00–10:00, sezon: "
+			    & SELECTEDVALUE ( D_Data[Sezon], "cały okres" )
+		lineageTag: 2cb33246-7efc-485f-a6d7-fc2daf049b71
+
+	measure 'Śr. stan rowerów' =
+			
+			CALCULATE (
+			    AVERAGE ( F_StanStacji[avg_bikes] ),
+			    D_Data[CzyRoboczy] = TRUE ()
+			)
+		lineageTag: 48492fcc-47f3-4a71-bd94-4232d0e8b472
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'KPI4 Saldo poranne' =
+			
+			CALCULATE (
+			    AVERAGEX (
+			        SUMMARIZE (
+			            F_StanStacji,
+			            F_StanStacji[uid],
+			            F_StanStacji[date]
+			        ),
+			        VAR s6 =
+			            CALCULATE (
+			                SUM ( F_StanStacji[bikes_first] ),
+			                F_StanStacji[hour] = 6
+			            )
+			        VAR s10 =
+			            CALCULATE (
+			                SUM ( F_StanStacji[bikes_first] ),
+			                F_StanStacji[hour] = 10
+			            )
+			        RETURN
+			            IF (
+			                NOT ISBLANK ( s6 ) && NOT ISBLANK ( s10 ),
+			                s10 - s6
+			            )
+			    ),
+			    D_Data[CzyRoboczy] = TRUE (),
+			    REMOVEFILTERS ( D_Godzina )
+			)
+		lineageTag: 15ea8e86-73ef-4bec-b2a9-0a7928b67075
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Stan o 5:00 (mediana)' =
+			
+			CALCULATE (
+			    MEDIAN ( F_StanStacji[bikes_first] ),
+			    F_StanStacji[hour] = 5,
+			    D_Data[CzyRoboczy] = TRUE (),
+			    REMOVEFILTERS ( D_Godzina )
+			)
+		lineageTag: c5154e6d-d5d1-4221-8836-4e3dc570b34a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Budżet =
+			
+			SELECTEDVALUE ( 'Budżet rowerów'[Budżet rowerów], 25 )
+		formatString: 0
+		lineageTag: 75ddabf7-f9e9-4edb-8d87-1bfdb734caee
+
+	measure 'Redukcja sym. %' =
+			
+			LOOKUPVALUE (
+			    F_SymBudzet[reduction_vs_sim0],
+			    F_SymBudzet[budget],
+			    [Budżet]
+			)
+		lineageTag: 063ed2b2-c5a5-428d-8b95-e53f3c92b637
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'KPI1 po planie %' =
+			
+			[KPI1 baza maj-wrz] * ( 1 - [Redukcja sym. %] )
+		lineageTag: f304a9c3-e719-49be-a90a-7327e3ff2dad
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Min. budżet dla -30%' =
+			
+			CALCULATE (
+			    MIN ( F_SymBudzet[budget] ),
+			    F_SymBudzet[reduction_vs_sim0] >= 0.3
+			)
+		formatString: 0
+		lineageTag: fb791a46-d3b8-4cd9-b54e-cc546acc8c6c
+
+	measure 'Cel osiągnięty' =
+			
+			IF (
+			    [Redukcja sym. %] >= 0.3,
+			    "Tak – cel −30% osiągnięty",
+			    "Nie – brakuje "
+			        & FORMAT (
+			            ( 0.3 - [Redukcja sym. %] ) * 100,
+			            "0.0"
+			        )
+			        & " p.p. redukcji"
+			)
+		lineageTag: 7274d050-8e11-440d-a822-0ab79071e099
+
+	measure 'Stan docelowy T' =
+			
+			VAR b = [Budżet]
+			RETURN
+			    IF (
+			        HASONEVALUE ( D_Stacja[uid] ),
+			        CALCULATE (
+			            SUM ( F_SymAlokacja[target] ),
+			            F_SymAlokacja[budget] = b
+			        )
+			    )
+		formatString: 0
+		lineageTag: 6e448548-dd2e-459f-bfb5-f91901f3dfc7
+
+	measure 'Dowóz na noc' =
+			
+			VAR b = [Budżet]
+			RETURN
+			    CALCULATE (
+			        SUM ( F_SymAlokacja[delivered_avg] ),
+			        F_SymAlokacja[budget] = b
+			    )
+		lineageTag: 2cb42768-3abc-484b-ad5b-e0a49d5c4e32
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Stan o 5:00 (sym.)' =
+			
+			IF (
+			    HASONEVALUE ( D_Stacja[uid] ),
+			    MAX ( F_SymCel[stock5_median] )
+			)
+		lineageTag: d8af8757-01b0-4ee9-993b-c84791c99a6d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Noce z dowozem %' =
+			
+			VAR t = [Stan docelowy T]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( t ),
+			        CALCULATE (
+			            MAX ( F_SymCel[delivery_nights_share] ),
+			            F_SymCel[target] = t
+			        )
+			    )
+		lineageTag: 551a714a-71b6-4944-9788-adc535d9737c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Godziny pustej bez planu' =
+			
+			CALCULATE (
+			    SUM ( F_SymCel[empty_h_sim] ),
+			    F_SymCel[target] = 0
+			)
+		lineageTag: 28af8cfd-ff2e-48be-890e-99b0b30a6a1c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Godziny pustej po planie' =
+			
+			VAR b = [Budżet]
+			RETURN
+			    SUMX (
+			        VALUES ( D_Stacja[uid] ),
+			        VAR t =
+			            CALCULATE (
+			                SUM ( F_SymAlokacja[target] ),
+			                F_SymAlokacja[budget] = b
+			            )
+			        RETURN
+			            CALCULATE (
+			                SUM ( F_SymCel[empty_h_sim] ),
+			                F_SymCel[target] = t
+			            )
+			    )
+		lineageTag: 0b9cf075-c798-4587-9eb6-610f19cb4ccd
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Stan faktyczny 5-10' =
+			
+			AVERAGEX (
+			    VALUES ( D_Stacja[uid] ),
+			    CALCULATE (
+			        AVERAGE ( F_SymProfil[stock_act] ),
+			        F_SymProfil[target] = 0
+			    )
+			)
+		lineageTag: c3b8345c-ae15-4a46-8d59-ae869c067212
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Stan po planie 5-10' =
+			
+			VAR b = [Budżet]
+			RETURN
+			    AVERAGEX (
+			        VALUES ( D_Stacja[uid] ),
+			        VAR t =
+			            CALCULATE (
+			                SUM ( F_SymAlokacja[target] ),
+			                F_SymAlokacja[budget] = b
+			            )
+			        RETURN
+			            CALCULATE (
+			                AVERAGE ( F_SymProfil[stock_sim] ),
+			                F_SymProfil[target] = t
+			            )
+			    )
+		lineageTag: 09615911-445f-4670-9ff7-0e45aa9c410f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Efekt imprezy 0-2 h' =
+			
+			CALCULATE (
+			    [Efekt imprezy],
+			    F_ImprezaEfekt[rel_hour] IN { 0, 1 }
+			)
+		lineageTag: 3ca0bb6c-9ade-4301-a5d1-a2af9cb411bd
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Liczba imprez' =
+			
+			COUNTROWS ( F_Imprezy )
+		formatString: 0
+		lineageTag: aecf8cfe-fdce-4235-99d1-5b39e87c4948
+
+	measure 'Imprezy wieczór/weekend %' =
+			
+			DIVIDE (
+			    COUNTROWS (
+			        FILTER (
+			            F_Imprezy,
+			            F_Imprezy[StartHourNum] >= 16
+			                || WEEKDAY ( F_Imprezy[date], 2 ) >= 6
+			        )
+			    ),
+			    [Liczba imprez]
+			)
+		formatString: 0
+		lineageTag: 8c2b6174-5846-49a9-9b9a-301a793dbd99
+
+	measure 'Imprezy rano w dni rob.' =
+			
+			COUNTROWS (
+			    FILTER (
+			        F_Imprezy,
+			        F_Imprezy[StartHourNum] < 10
+			            && WEEKDAY ( F_Imprezy[date], 2 ) <= 5
+			    )
+			) + 0
+		formatString: 0
+		lineageTag: 3d37414e-5761-4b52-8395-168733177de9
+
+	measure 'Nazwa stacji' =
+			
+			SELECTEDVALUE ( D_Stacja[name], "wybierz stację" )
+		lineageTag: 9edd8596-6038-48c5-998d-08df872991a1
+
+	measure 'Pozycja w rankingu' =
+			
+			SELECTEDVALUE ( D_Stacja[rank_6_10] )
+		formatString: 0
+		lineageTag: 911f6a18-0726-401b-9f5e-e95c6b874e48
+
+	measure Stojaki =
+			
+			SELECTEDVALUE ( D_Stacja[racks] )
+		formatString: 0
+		lineageTag: 796bcb7f-f757-4f4b-8de9-8a241708a3c5
+
+	measure 'Śr. stan sieć' =
+			
+			CALCULATE (
+			    [Śr. stan rowerów],
+			    REMOVEFILTERS ( D_Stacja )
+			)
+		lineageTag: 7c5b80e4-2168-4458-90fa-0df5b287dc83
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Dni robocze w danych' =
+			
+			CALCULATE (
+			    COUNTROWS ( D_Data ),
+			    D_Data[CzyRoboczy] = TRUE (),
+			    D_Data[Date] >= DATE ( 2023, 5, 6 ),
+			    D_Data[Date] <= DATE ( 2023, 11, 29 )
+			)
+		formatString: 0
+		lineageTag: b7949f05-8c32-4b37-8e5a-79e02efd9c32
+
+	measure 'Odjazdy na dzień' =
+			
+			DIVIDE (
+			    CALCULATE (
+			        SUM ( F_Przejazdy[departures] ),
+			        D_Data[CzyRoboczy] = TRUE ()
+			    ),
+			    [Dni robocze w danych]
+			)
+		lineageTag: 65e1fa17-864f-4d58-8a5c-dbe47a0c8236
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Zwroty na dzień' =
+			
+			DIVIDE (
+			    CALCULATE (
+			        SUM ( F_Przejazdy[arrivals] ),
+			        D_Data[CzyRoboczy] = TRUE ()
+			    ),
+			    [Dni robocze w danych]
+			)
+		lineageTag: 73c17eec-1fcc-428b-9942-3d383cc98c01
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 

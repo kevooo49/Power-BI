@@ -1,18 +1,28 @@
-table F_Budzet
-	lineageTag: ec0d22da-4b6a-483a-90e7-26cbc36a2bb1
+table F_SymBudzet
+	lineageTag: 77d5322f-2ebf-492a-a6b9-12354e4cf9ac
 
 	column budget
 		dataType: int64
 		formatString: 0
-		lineageTag: ed57afbc-6780-4a45-9e1c-837ea74e68bc
+		lineageTag: 4353983e-7724-4051-bce7-463368f9554f
 		summarizeBy: sum
 		sourceColumn: budget
 
 		annotation SummarizationSetBy = Automatic
 
+	column delivered_used
+		dataType: double
+		lineageTag: 37094e49-39ba-416e-9463-ba571f9b944c
+		summarizeBy: sum
+		sourceColumn: delivered_used
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
 	column empty_h_sim
 		dataType: double
-		lineageTag: d1bc4274-5f54-4ad6-ac76-b96e29f057fe
+		lineageTag: 1b2e772e-f1ff-4c73-864c-2a52a35b6e3c
 		summarizeBy: sum
 		sourceColumn: empty_h_sim
 
@@ -22,7 +32,7 @@ table F_Budzet
 
 	column reduction_vs_sim0
 		dataType: double
-		lineageTag: 42d0f450-bd62-4b6b-a03a-500e8daf68a6
+		lineageTag: 0d420304-aaa3-4331-a8b6-dbf1db8f6bdc
 		summarizeBy: sum
 		sourceColumn: reduction_vs_sim0
 
@@ -30,11 +40,11 @@ table F_Budzet
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	partition F_Budzet = m
+	partition F_SymBudzet = m
 		mode: import
 		source =
 				let
-				    Źródło = Parquet.Document(File.Contents(SciezkaDane & "F_Budzet.parquet"), [Compression=null, MaxDepth=null])
+				    Źródło = Parquet.Document(File.Contents(SciezkaDane & "F_SymBudzet.parquet"), [Compression=null, MaxDepth=null])
 				in
 				    Źródło
 

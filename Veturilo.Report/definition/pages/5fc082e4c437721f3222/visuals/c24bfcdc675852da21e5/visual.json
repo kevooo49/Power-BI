@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "c24bfcdc675852da21e5",
+  "position": {
+    "x": 18,
+    "y": 100,
+    "z": 10003,
+    "height": 84,
+    "width": 710,
+    "tabOrder": 10003
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Miary"
+                    }
+                  },
+                  "Property": "Zakres opis"
+                }
+              },
+              "queryRef": "_Miary.Zakres opis",
+              "nativeQueryRef": "Zakres opis"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

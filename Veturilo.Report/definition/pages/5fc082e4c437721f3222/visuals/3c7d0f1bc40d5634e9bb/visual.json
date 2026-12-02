@@ -1,0 +1,57 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "3c7d0f1bc40d5634e9bb",
+  "position": {
+    "x": 18,
+    "y": 364,
+    "z": 10002,
+    "height": 150,
+    "width": 236,
+    "tabOrder": 10002
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Miary"
+                    }
+                  },
+                  "Property": "KPI3 Koncentracja 15% stacji"
+                }
+              },
+              "queryRef": "_Miary.KPI3 Koncentracja 15% stacji",
+              "nativeQueryRef": "KPI3 Koncentracja 15%",
+              "displayName": "KPI3 Koncentracja 15%"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Miary"
+                  }
+                },
+                "Property": "KPI3 Koncentracja 15% stacji"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

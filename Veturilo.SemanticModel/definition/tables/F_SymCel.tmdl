@@ -1,0 +1,111 @@
+table F_SymCel
+	lineageTag: 961b976c-4a3d-400e-bce3-bbf7e579c529
+
+	column uid
+		dataType: int64
+		formatString: 0
+		lineageTag: 830cb427-98eb-412c-a547-f9354a4c208d
+		summarizeBy: none
+		sourceColumn: uid
+
+		annotation SummarizationSetBy = Automatic
+
+	column target
+		dataType: int64
+		formatString: 0
+		lineageTag: ff342695-9671-443e-8cf8-d3e2d9e31da9
+		summarizeBy: sum
+		sourceColumn: target
+
+		annotation SummarizationSetBy = Automatic
+
+	column empty_h_sim
+		dataType: double
+		lineageTag: ddff87eb-2768-448f-b878-1167a407421e
+		summarizeBy: sum
+		sourceColumn: empty_h_sim
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column delivered_avg
+		dataType: double
+		lineageTag: 67c74255-8091-458c-ae41-7a1e77bd49b5
+		summarizeBy: sum
+		sourceColumn: delivered_avg
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column delivery_nights_share
+		dataType: double
+		lineageTag: 2980f05c-5703-4fa6-919a-a7215c4ef99f
+		summarizeBy: sum
+		sourceColumn: delivery_nights_share
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column days_ok_share
+		dataType: double
+		lineageTag: 8a2eeb17-578c-4c22-a51b-a50f596f3875
+		summarizeBy: sum
+		sourceColumn: days_ok_share
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column empty_h_actual
+		dataType: double
+		lineageTag: 6d4920a4-d893-432f-92ad-f1a660c796b1
+		summarizeBy: sum
+		sourceColumn: empty_h_actual
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column stock5_median
+		dataType: double
+		lineageTag: 466b594f-d164-4ad6-a8a9-99322b056842
+		summarizeBy: sum
+		sourceColumn: stock5_median
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cap_p95
+		dataType: int64
+		formatString: 0
+		lineageTag: ba2d351b-6a1d-4026-8185-b2f121b7f0e3
+		summarizeBy: sum
+		sourceColumn: cap_p95
+
+		annotation SummarizationSetBy = Automatic
+
+	column days
+		dataType: int64
+		formatString: 0
+		lineageTag: b59420a8-5dc1-4cb0-8c3b-79ad58db77c6
+		summarizeBy: sum
+		sourceColumn: days
+
+		annotation SummarizationSetBy = Automatic
+
+	partition F_SymCel = m
+		mode: import
+		source =
+				let
+				    Źródło = Parquet.Document(File.Contents(SciezkaDane & "F_SymCel.parquet"), [Compression=null, MaxDepth=null])
+				in
+				    Źródło
+
+	annotation PBI_NavigationStepName = Nawigacja
+
+	annotation PBI_ResultType = Table
+

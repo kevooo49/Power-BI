@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "319f36f957ac77631643",
+  "position": {
+    "x": 10,
+    "y": 870,
+    "z": 5000,
+    "height": 210,
+    "width": 280,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Budżet rowerów"
+                    }
+                  },
+                  "Property": "Budżet rowerów"
+                }
+              },
+              "queryRef": "Budżet rowerów.Budżet rowerów",
+              "nativeQueryRef": "Budżet rowerów",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

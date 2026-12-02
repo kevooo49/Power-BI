@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "db8c6c12e31cdba303bf",
+  "position": {
+    "x": 202.70916334661354,
+    "y": 151.07569721115536,
+    "z": 0,
+    "height": 531.63346613545809,
+    "width": 571.79282868525888,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Miary"
+                    }
+                  },
+                  "Property": "KPI1 Pusta rano top20 %"
+                }
+              },
+              "queryRef": "_Miary.KPI1 Pusta rano top20 %",
+              "nativeQueryRef": "KPI1 Pusta rano top20 %"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

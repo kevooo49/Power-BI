@@ -1,0 +1,170 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "b4d426f3a695cfbfcdc6",
+  "position": {
+    "x": 879.68127490039831,
+    "y": 170.199203187251,
+    "z": 2000,
+    "height": 678.88446215139436,
+    "width": 831.87250996015928,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Columns": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "D_Data"
+                    }
+                  },
+                  "Property": "Sezon"
+                }
+              },
+              "queryRef": "D_Data.Sezon",
+              "nativeQueryRef": "Sezon",
+              "active": true
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Miary"
+                    }
+                  },
+                  "Property": "KPI1 Pusta rano top20 %"
+                }
+              },
+              "queryRef": "_Miary.KPI1 Pusta rano top20 %",
+              "nativeQueryRef": "KPI1 Pusta rano top20 %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Miary"
+                    }
+                  },
+                  "Property": "Pusta rano %"
+                }
+              },
+              "queryRef": "_Miary.Pusta rano %",
+              "nativeQueryRef": "Pusta rano %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Miary"
+                    }
+                  },
+                  "Property": "Cel KPI1"
+                }
+              },
+              "queryRef": "_Miary.Cel KPI1",
+              "nativeQueryRef": "Cel KPI1"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Miary"
+                    }
+                  },
+                  "Property": "KPI2 Godziny pustej top20 na dzien"
+                }
+              },
+              "queryRef": "_Miary.KPI2 Godziny pustej top20 na dzien",
+              "nativeQueryRef": "KPI2 Godziny pustej top20 na dzien"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Miary"
+                    }
+                  },
+                  "Property": "KPI3 Koncentracja 15% stacji"
+                }
+              },
+              "queryRef": "_Miary.KPI3 Koncentracja 15% stacji",
+              "nativeQueryRef": "KPI3 Koncentracja 15% stacji"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Miary"
+                    }
+                  },
+                  "Property": "KPI4 Saldo poranne"
+                }
+              },
+              "queryRef": "_Miary.KPI4 Saldo poranne",
+              "nativeQueryRef": "KPI4 Saldo poranne"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Miary"
+                    }
+                  },
+                  "Property": "KPI6 Pusta 16-20 %"
+                }
+              },
+              "queryRef": "_Miary.KPI6 Pusta 16-20 %",
+              "nativeQueryRef": "KPI6 Pusta 16-20 %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Miary"
+                    }
+                  },
+                  "Property": "Min. budżet dla -30%"
+                }
+              },
+              "queryRef": "_Miary.Min. budżet dla -30%",
+              "nativeQueryRef": "Min. budżet dla -30%"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "values": [
+        {
+          "properties": {
+            "valuesOnRow": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

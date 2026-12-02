@@ -1,0 +1,57 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "3f2e594a7c95212566b9",
+  "position": {
+    "x": 492,
+    "y": 214,
+    "z": 10001,
+    "height": 150,
+    "width": 236,
+    "tabOrder": 10001
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Miary"
+                    }
+                  },
+                  "Property": "KPI2 Godziny pustej top20 na dzien"
+                }
+              },
+              "queryRef": "_Miary.KPI2 Godziny pustej top20 na dzien",
+              "nativeQueryRef": "KPI2 Godziny pustej",
+              "displayName": "KPI2 Godziny pustej"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Miary"
+                  }
+                },
+                "Property": "KPI2 Godziny pustej top20 na dzien"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

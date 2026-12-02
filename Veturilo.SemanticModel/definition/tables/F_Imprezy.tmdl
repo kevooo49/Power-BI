@@ -123,6 +123,14 @@ table F_Imprezy
 
 		annotation UnderlyingDateTimeDataType = Time
 
+	column StartHourNum
+		dataType: string
+		lineageTag: 4652b3fc-2367-483d-b641-762bc13d52b2
+		summarizeBy: none
+		sourceColumn: StartHourNum
+
+		annotation SummarizationSetBy = Automatic
+
 	partition F_Imprezy = m
 		mode: import
 		source =
@@ -132,9 +140,10 @@ table F_Imprezy
 				    #"Wstawiono godzinę" = Table.AddColumn(#"Usunięte imprezy 00:00-01:00.", "Godzina", each DateTime.Time([start]), type time),
 				    #"Zmieniono nazwy kolumn" = Table.RenameColumns(#"Wstawiono godzinę",{{"Godzina", "StartHour"}}),
 				    #"Wstawiono godzinę1" = Table.AddColumn(#"Zmieniono nazwy kolumn", "Godzina", each DateTime.Time([end]), type time),
-				    #"Zmieniono nazwy kolumn1" = Table.RenameColumns(#"Wstawiono godzinę1",{{"Godzina", "EndHour"}})
+				    #"Zmieniono nazwy kolumn1" = Table.RenameColumns(#"Wstawiono godzinę1",{{"Godzina", "EndHour"}}),
+				    #"Dodano kolumnę niestandardową" = Table.AddColumn(#"Zmieniono nazwy kolumn1", "StartHourNum", each Time.Hour([start]))
 				in
-				    #"Zmieniono nazwy kolumn1"
+				    #"Dodano kolumnę niestandardową"
 
 	annotation PBI_NavigationStepName = Nawigacja
 

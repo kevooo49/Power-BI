@@ -154,6 +154,20 @@ table D_Stacja
 
 		annotation SummarizationSetBy = Automatic
 
+	column Grupa = IF ( D_Stacja[is_top20], "Top 20", "Pozostałe" )
+		lineageTag: 50fa7160-f16c-4b79-82c2-514a7d908a43
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column OdlCentrumKm = DIVIDE ( D_Stacja[d_city_cen], 1000 )
+		lineageTag: a1a58d4d-02c7-42b4-b2b6-5ad512181f0b
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
 	partition D_Stacja = m
 		mode: import
 		source =

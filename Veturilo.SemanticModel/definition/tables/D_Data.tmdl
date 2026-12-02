@@ -73,6 +73,95 @@ table D_Data
 
 		annotation SummarizationSetBy = Automatic
 
+	column Sezon = IF ( MONTH ( D_Data[Date] ) <= 9, "Maj–wrz", "Paź–lis" )
+		lineageTag: 8767c241-51f1-4e53-b0a6-597801e01d4e
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column TydzienOd = D_Data[Date] - WEEKDAY ( D_Data[Date], 2 ) + 1
+		formatString: d mmmm
+		lineageTag: 307aa8ad-a5cf-469a-abef-7746ee119bc8
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column TempRano =
+			
+			CALCULATE (
+			    AVERAGE ( F_Pogoda[temp] ),
+			    F_Pogoda[hour] >= 6,
+			    F_Pogoda[hour] <= 9
+			)
+		lineageTag: 46f5abae-7763-449e-ab21-fd51c6de1774
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column OpadRano =
+			
+			DIVIDE (
+			    CALCULATE (
+			        SUM ( F_Pogoda[precip] ),
+			        F_Pogoda[hour] >= 6,
+			        F_Pogoda[hour] <= 9
+			    ),
+			    CALCULATE (
+			        DISTINCTCOUNT ( F_Pogoda[CellID] )
+			    )
+			)
+		lineageTag: 06b88cf4-a8ec-4d9d-84cc-49918fab0231
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PogodaRano =
+			
+			IF (
+			    D_Data[OpadRano] >= 0.5,
+			    "Deszcz rano (≥0,5 mm)",
+			    "Bez deszczu"
+			)
+		lineageTag: 04d4aa31-f9a4-4299-8747-2c64ebbfb75c
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column TempPrzedzial =
+			
+			SWITCH (
+			    TRUE (),
+			    ISBLANK ( D_Data[TempRano] ), BLANK (),
+			    D_Data[TempRano] < 10, "<10 °C",
+			    D_Data[TempRano] < 15, "10–15 °C",
+			    D_Data[TempRano] < 20, "15–20 °C",
+			    "≥20 °C"
+			)
+		lineageTag: e26b5b43-7447-443b-8ccc-782ff9f9bd9e
+		summarizeBy: none
+		sortByColumn: TempPrzedzialNr
+
+		annotation SummarizationSetBy = Automatic
+
+	column TempPrzedzialNr =
+			SWITCH ( TRUE (),
+			    ISBLANK ( D_Data[TempRano] ), BLANK (),
+			    D_Data[TempRano] < 10, 1,
+			    D_Data[TempRano] < 15, 2,
+			    D_Data[TempRano] < 20, 3,
+			    4 )
+		formatString: 0
+		lineageTag: 8bbd3759-fb14-46c0-9472-67ff4b369b24
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
 	partition D_Data = calculated
 		mode: import
 		source =

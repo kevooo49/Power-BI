@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "8b0d13e93d20b5174210",
+  "position": {
+    "x": 0,
+    "y": 516,
+    "z": 4,
+    "height": 196,
+    "width": 352,
+    "tabOrder": 4
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Miary"
+                    }
+                  },
+                  "Property": "Stan o 5:00 (mediana)"
+                }
+              },
+              "queryRef": "_Miary.Stan o 5:00 (mediana)",
+              "nativeQueryRef": "Stan o 5:00 (mediana)"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

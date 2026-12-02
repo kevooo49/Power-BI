@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "4ba6d8e23ff4fc6367ee",
+  "displayName": "Kontrola",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920
+}

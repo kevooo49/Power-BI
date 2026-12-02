@@ -1,0 +1,122 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "6aa4d713e54e8f499aeb",
+  "position": {
+    "x": 1004,
+    "y": 36,
+    "z": 7,
+    "height": 674,
+    "width": 918,
+    "tabOrder": 7
+  },
+  "visual": {
+    "visualType": "scatterChart",
+    "query": {
+      "queryState": {
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "D_Stacja"
+                    }
+                  },
+                  "Property": "Grupa"
+                }
+              },
+              "queryRef": "D_Stacja.Grupa",
+              "nativeQueryRef": "Grupa"
+            }
+          ]
+        },
+        "Size": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Miary"
+                    }
+                  },
+                  "Property": "Godziny pustej rano"
+                }
+              },
+              "queryRef": "_Miary.Godziny pustej rano",
+              "nativeQueryRef": "Godziny pustej rano"
+            }
+          ]
+        },
+        "X": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "D_Stacja"
+                    }
+                  },
+                  "Property": "OdlCentrumKm"
+                }
+              },
+              "queryRef": "Sum(D_Stacja.OdlCentrumKm)",
+              "nativeQueryRef": "Odległość od centrum (km)",
+              "active": true,
+              "displayName": "Odległość od centrum (km)"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Miary"
+                    }
+                  },
+                  "Property": "Pusta rano %"
+                }
+              },
+              "queryRef": "_Miary.Pusta rano %",
+              "nativeQueryRef": "Pusta rano %"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Im bliżej centrum, tym częściej pusta (ρ = -0,57)'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

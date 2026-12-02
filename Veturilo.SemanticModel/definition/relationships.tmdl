@@ -7,14 +7,6 @@ relationship AutoDetected_55ae0c48-4a2e-4652-bf3a-ef0e68292ef4
 	fromColumn: B_LokalizacjaStacja.uid
 	toColumn: D_Stacja.uid
 
-relationship AutoDetected_1457d16c-9a9a-4949-88f1-70427c2f65e1
-	fromColumn: F_Symulacja.uid
-	toColumn: D_Stacja.uid
-
-relationship AutoDetected_d80ecdf0-0314-44bb-a28b-d0e88fa0e962
-	fromColumn: F_Alokacja.uid
-	toColumn: D_Stacja.uid
-
 relationship AutoDetected_0b83d904-95c8-4539-92af-79347c6b9cf4
 	fromColumn: F_Pogoda.CellID
 	toColumn: D_Komorka.CellID
@@ -69,7 +61,19 @@ relationship ac3e77ef-6ec6-5069-0e22-620f1e28458f
 	fromColumn: D_Stacja.CellID
 	toColumn: D_Komorka.CellID
 
-relationship 169423b6-df4e-645c-827b-5cedf1c1174c
-	fromColumn: F_Imprezy.StartHour
+relationship AutoDetected_686f6b9a-aa03-4c2d-b9e1-d35ec8bfdab9
+	fromColumn: F_SymCel.uid
+	toColumn: D_Stacja.uid
+
+relationship AutoDetected_ca3dbb17-e0c2-4df4-a8ba-23a75741fd8d
+	fromColumn: F_SymAlokacja.uid
+	toColumn: D_Stacja.uid
+
+relationship AutoDetected_196e4857-d174-4694-bee8-e2807e6009f1
+	fromColumn: F_SymProfil.uid
+	toColumn: D_Stacja.uid
+
+relationship 551fe36e-0e30-3687-2a7c-422b5424045d
+	fromColumn: F_Imprezy.StartHourNum
 	toColumn: D_Godzina.Godzina
 

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "5a48a200c49b251f6471",
+  "displayName": "Diagnoza",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920,
+  "visualInteractions": [
+    {
+      "source": "2ef66f477a14b07b40d2",
+      "target": "7a6fae38f19efad248d2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "2ef66f477a14b07b40d2",
+      "target": "6aa4d713e54e8f499aeb",
+      "type": "NoFilter"
+    },
+    {
+      "source": "2ef66f477a14b07b40d2",
+      "target": "ea75c4ee64781445ab29",
+      "type": "DataFilter"
+    },
+    {
+      "source": "30805e674b996f738603",
+      "target": "ea75c4ee64781445ab29",
+      "type": "NoFilter"
+    }
+  ]
+}

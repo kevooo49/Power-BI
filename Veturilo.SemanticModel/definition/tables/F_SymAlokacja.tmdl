@@ -1,0 +1,52 @@
+table F_SymAlokacja
+	lineageTag: aafac16f-03b4-4562-885a-ec3fd0bface9
+
+	column budget
+		dataType: int64
+		formatString: 0
+		lineageTag: f5474c64-cc48-4d5e-ad70-e0b5ebe0fc7e
+		summarizeBy: sum
+		sourceColumn: budget
+
+		annotation SummarizationSetBy = Automatic
+
+	column uid
+		dataType: int64
+		formatString: 0
+		lineageTag: ff445635-48f1-4583-a975-6651c63ae21f
+		summarizeBy: none
+		sourceColumn: uid
+
+		annotation SummarizationSetBy = Automatic
+
+	column target
+		dataType: int64
+		formatString: 0
+		lineageTag: 48c63426-d808-4811-ae15-ab8837c9628c
+		summarizeBy: sum
+		sourceColumn: target
+
+		annotation SummarizationSetBy = Automatic
+
+	column delivered_avg
+		dataType: double
+		lineageTag: 66546a80-d127-468c-bf10-473511ea0a95
+		summarizeBy: sum
+		sourceColumn: delivered_avg
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition F_SymAlokacja = m
+		mode: import
+		source =
+				let
+				    Źródło = Parquet.Document(File.Contents(SciezkaDane & "F_SymAlokacja.parquet"), [Compression=null, MaxDepth=null])
+				in
+				    Źródło
+
+	annotation PBI_NavigationStepName = Nawigacja
+
+	annotation PBI_ResultType = Table
+
